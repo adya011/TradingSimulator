@@ -1,0 +1,38 @@
+# Gradle and Kotlin
+.gradle/
+.kotlin/
+/build/
+/app/build/
+
+# Android Studio
+/.idea/
+*.iml
+/captures/
+
+# Built apps
+*.apk
+*.aab
+/app/debug/
+/app/release/
+
+# Native builds
+.externalNativeBuild/
+.cxx/
+
+# This machine only (SDK path)
+local.properties
+
+# Signing keys and passwords: never commit
+*.jks
+*.keystore
+keystore.properties
+
+# Logs and memory dumps
+*.log
+*.hprof
+
+# Claude Code personal settings (shared skills stay tracked)
+/.claude/settings.local.json
+
+# macOS
+.DS_Store
