@@ -14,8 +14,8 @@ allowed-tools: Bash(tradingsim *), Bash(./gradlew *), Read, Grep, Glob, Write, E
 
 1. **Look.** Read `docs/plans/<feature>.md` if it exists. Its status must be `approved`. For a large feature without a plan, suggest `/sim-plan` first. Run `tradingsim symbol <word>` to find similar code.
 2. **Confirm.** Name the feature and the files you will create or change, and wait for the user's OK.
-3. **Scaffold** a new feature: `tradingsim scaffold <Feature> --dry-run`, then without `--dry-run`. Skip this for a change to an existing screen.
-4. **Read the rules** for each part you touch: `tradingsim for screen`, `for viewmodel`, `for repository`. If any number is money, also `tradingsim for money` and answer its questions.
-5. **Test first.** For each behaviour: write the test, see it fail, write the code, see it pass.
-6. **Connect** the screen so the user can reach it.
-7. **Check.** Run `./gradlew :app:testDebugUnitTest :app:assembleDebug`, then `/sim-review`. Report what passed, what was not tested, and what still says `TODO`.
+3. **Scaffold** a new feature: `tradingsim scaffold <Feature> --dry-run`, then without `--dry-run`. It creates and registers `<feature>_api` and `<feature>_impl`. Skip this for a change to an existing feature.
+4. **Read the rules** for each part you touch: `tradingsim for viewmodel`, `for repository`, `for screen`, `for hilt`. If it touches an order, balance, fee, quantity or portfolio figure, `tradingsim for transaction` is required: answer its four questions in writing first.
+5. **Test first,** logic before screen: response model, repository, mapper, ViewModel, then the Compose screen. For each behaviour: write the test, see it fail, write the code, see it pass.
+6. **Connect** the screen through its navigator interface and `AppNavHost` in `MainActivity`, so the user can reach it.
+7. **Check.** Run `./gradlew testDebugUnitTest :app:assembleDebug`, then `/sim-review`. Report what passed, what was not tested, and what still says `TODO`.

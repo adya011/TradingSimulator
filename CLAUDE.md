@@ -3,7 +3,7 @@
 
 # TradingSimulator
 
-An Android app for practising trading with virtual money. Kotlin, Jetpack Compose, one `app` module.
+An Android app for practising trading with virtual money. Kotlin, MVVM, Hilt, Jetpack Compose, one `_api` and one `_impl` module per feature.
 
 ## Which skill to use
 
@@ -24,29 +24,63 @@ These win over plugin skills that do the same job, such as `superpowers:brainsto
 | Need | Command |
 |---|---|
 | Rules for a task | `tradingsim for viewmodel` (`tradingsim for --list` shows all) |
-| One rule in full | `tradingsim q money.types` |
+| One topic or rule in full | `tradingsim q rules`, `tradingsim q ui.theme` |
 | Search all rules | `tradingsim search <word>` |
 | Find a class or screen | `tradingsim symbol <name>` |
-| Starter files for a feature | `tradingsim scaffold <Feature> --dry-run`, then without `--dry-run` |
+| Create a feature's modules and starter files | `tradingsim scaffold <Feature> --dry-run`, then without `--dry-run` |
 
 If the command is missing, run `../tradingsim-cli/install.sh`, or read the files in `../tradingsim-data-set` directly.
 
-## Rules that always apply
+## Architecture
 
-- Screen → ViewModel → Repository. State is one sealed `UiState` in a `StateFlow`.
-- Compose only. No XML layouts, no Fragments.
-- Money is `BigDecimal`, never `Double` or `Float`. Run `tradingsim for money` before changing any amount, fee, balance or profit figure.
-- Trading rules (starting balance, fees, lot size, hours) are product decisions. Ask, never guess.
-- No `!!`, no `GlobalScope`, no text or colours written directly in a composable.
-- Library versions only in `gradle/libs.versions.toml`. Ask before adding a library.
-- Write the test first, and see it fail.
-- Never commit, push or create a branch unless asked.
+```
+Screen (Compose)  ──observes──→  ViewModel  ──calls──→  Repository
+    ↑                                │
+    └────── StateFlow<UiState> ──────┘
+```
+
+- **MVVM only.** No UseCase layer: the ViewModel calls the repository directly.
+- **Modules:** `app`, `core` (base classes), `uikit` (theme, shared composables), `business/<feature>/<feature>_api` and `_impl`. An `_impl` never depends on another `_impl`.
+- **Hilt** for all dependency injection, with KSP.
+- **Coroutines and Flow** for async work. `StateFlow` for state, no LiveData or RxJava.
+- **Jetpack Compose only.** No XML layouts, Fragments or ViewBinding. Each screen is a `…Route` (has the ViewModel) and a `…Screen` (plain values and lambdas).
+- **Navigation Compose,** through each feature's navigator interface.
+- **From `core`:** every ViewModel extends `BaseViewModel`, every Route calls `HandleUiEvents`.
+- **`UiState`:** Idle, Loading, Success, Error, Empty. No separate booleans.
+- **Never** `!!`, `GlobalScope`, or an ignored error. Return early, at most 3 levels of nesting.
+
+`business/home` is the example to follow.
+
+## Code quality
+
+- At most 30 lines per function, 300 per class, 400 per file.
+- Text in `strings.xml`, sizes in `Dimens`, colours from `MaterialTheme`.
+- The mapper prepares display values. No formatting in a composable.
+- Library versions only in `gradle/libs.versions.toml`, module paths only through `ProjectConstants.Modules`. Ask before adding a library.
+
+## Required: test cases before code
+
+A new feature needs a plan with approved test cases (`docs/plans/<feature>.md`, status `approved`) before any code. `/sim-plan` writes it.
+
+## Required: transaction check
+
+Before changing an order, balance, fee, quantity, deposit, withdrawal or portfolio figure, run `tradingsim for transaction` and answer its four questions in writing. This applies to one-line changes too.
+
+Trading rules (starting balance, fees, lot size, hours) are product decisions. Ask, never guess.
+
+## Required: error messages
+
+Run `tradingsim for error` before adding or changing one. Never show `exception.message`, a status code or "Something went wrong". Failed screen data shows the error state, not a toast. A failed user action always says what failed and what to do next.
+
+## Git
+
+`<type>(<scope>): <description>`, for example `feat(order): add cancellation`. Never commit, push or create a branch unless asked.
 
 ## Check your work
 
 ```bash
-./gradlew :app:testDebugUnitTest
+./gradlew testDebugUnitTest
 ./gradlew :app:assembleDebug
 ```
 
-Say "done" only after these pass, and report the result.
+Say "done" only after these pass, and report the result. After writing Kotlin, run `/sim-review`.

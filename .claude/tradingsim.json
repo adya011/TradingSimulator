@@ -1,10 +1,10 @@
 {
   "files": {
-    "CLAUDE.md": "6a7e21467f632bfef0ab1d0fa9ca22bc07efee25c94765a5b49624722ebe83f7",
-    ".claude/skills/sim-bugfix/SKILL.md": "bf813c61ba6a7c0e8bbecda317f3e8e6d7279e5ef02fc1136bb331c774261bc1",
-    ".claude/skills/sim-feature/SKILL.md": "0cae6c0e085ba68ceb01de538554e9296d0e9da475d579ce77bbae3b1de5303e",
-    ".claude/skills/sim-plan/SKILL.md": "0da1e6d34cfe3c668dc7154fc30fb9336bdd1b4069a6b042038bfcdce12effc9",
-    ".claude/skills/sim-review/SKILL.md": "6d1ab4559208b94df6619f0eff23abfc9da5e517553a5c0371dbee752185f027",
-    ".claude/skills/sim-test/SKILL.md": "aa590fb08246c9736819cfd86e802f88182f7a9c6def55335cf2d11fb6cd82e0"
+    "CLAUDE.md": "870b9e30e844274898384499681c97199ea880e434ec1e5b9c2342a34afc3c8d",
+    ".claude/skills/sim-bugfix/SKILL.md": "789aad860dceb3c1ac537cc29e2319cd0291c164674dcc611eb260b01b5c7976",
+    ".claude/skills/sim-feature/SKILL.md": "57b5f010e225029979ae7174208422248c1787a8605380a3853e915508e37cd5",
+    ".claude/skills/sim-plan/SKILL.md": "5be1bd4d088c9f3b904f2ba54fd43175775e556f54b8e2abb2601387e97773ae",
+    ".claude/skills/sim-review/SKILL.md": "f044c6c429441b5563727cbcb582a283660fd58ce54f6e6a0ead6293a8589522",
+    ".claude/skills/sim-test/SKILL.md": "d2d1ffab616f42f49accb7558eb299ba3614df4873939ab00a094d7d3ff16e62"
   }
 }

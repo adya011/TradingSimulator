@@ -11,9 +11,9 @@ allowed-tools: Bash(tradingsim *), Bash(./gradlew *), Read, Grep, Glob, Write, E
 
 # Write tests
 
-1. Read the code, then `tradingsim for test`. For calculations, also `tradingsim for money`.
+1. Read the code, then `tradingsim for test`. For calculations, also `tradingsim for transaction`.
 2. List the behaviours that have no test yet.
 3. Write the tests. Break the code briefly to see each new test fail, then restore it.
-4. Run `./gradlew :app:testDebugUnitTest` and report the numbers.
+4. Run `./gradlew testDebugUnitTest` and report the numbers.
 
 If a test shows a real bug, report it. Do not change the test to make it pass.

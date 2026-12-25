@@ -16,8 +16,8 @@ Review the changed files, or the files the user names. Read them completely.
 Check in this order:
 
 1. **Wrong behaviour:** crashes, lost updates, an old result replacing a new one, a missing state.
-2. **Money:** `tradingsim for money`. Look for `Double`, `Float`, `==` between `BigDecimal` values, and a buy fix without the sell side.
-3. **Rules:** `tradingsim for screen`, `for viewmodel` or `for repository`, whichever match.
+2. **Transactions:** `tradingsim for transaction`. Are the four questions answered? Look for `Double`, `Float`, `==` between `BigDecimal` values, and a buy fix without the sell side.
+3. **Rules:** `tradingsim q rules`, then `tradingsim for screen`, `for viewmodel`, `for repository` or `for hilt`, whichever match. A banned pattern or an `_impl` that depends on another `_impl` must be fixed.
 4. **Tests:** does each new behaviour have one?
 
 Report the most serious first: `file:line`, what goes wrong, and how to fix it. If nothing is wrong, say so. Do not change code unless the user asks.

@@ -14,7 +14,7 @@ allowed-tools: Bash(tradingsim *), Bash(./gradlew *), Read, Grep, Glob, Write, E
 1. **Find the code** with `tradingsim symbol <word>`, then read it. Follow the data from the screen back to where it goes wrong.
 2. **Explain the cause** in one or two sentences, with the evidence. If you are not sure, say so and find out more. Do not try fixes at random.
 3. **Confirm.** Name the files you will change and wait for the user's OK.
-4. If a money figure is involved, run `tradingsim for money` and answer its questions.
+4. If it touches an order, balance, fee, quantity or portfolio figure, run `tradingsim for transaction` and answer its four questions in writing. This is required, even for a one-line fix.
 5. **Write a test that fails** because of the bug.
-6. **Make the smallest fix.** Run the test again, then all tests: `./gradlew :app:testDebugUnitTest`.
+6. **Make the smallest fix.** Run the test again, then all tests: `./gradlew testDebugUnitTest`.
 7. **Look for the same bug** in similar screens and report what you found.

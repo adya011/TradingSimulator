@@ -27,8 +27,8 @@ No app code is written in this skill.
    ## Rules                   (each with where it came from: PRD or user)
    ## Tasks                   (small, in order, each with the files it touches)
    ## Test cases
-   | ID | Type | Given / when / then |      types: normal, error, edge, money
+   | ID | Type | Given / when / then |      types: normal, error, edge, regression
    ## Not included
    ```
 
-4. **Stop** and ask the user to approve the tasks and test cases. When they do, change the status to `approved` and suggest `/sim-feature <feature>`.
+4. **Stop.** No code is written until this is approved. Ask the user to approve the tasks and test cases. When they do, change the status to `approved` and suggest `/sim-feature <feature>`.
