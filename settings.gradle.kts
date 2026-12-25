@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google {
             content {
@@ -24,3 +25,8 @@ dependencyResolutionManagement {
 
 rootProject.name = "TradingSimulator"
 include(":app")
+include(":core")
+include(":uikit")
+include(":business:home:home_api")
+include(":business:home:home_impl")
+// tradingsim:modules (scaffold adds new features above this line)
