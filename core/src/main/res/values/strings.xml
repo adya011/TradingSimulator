@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="core_error_generic">We couldn\'t load this. Try again in a moment.</string>
+    <string name="core_error_no_internet">You\'re offline. Check your connection and try again.</string>
+    <string name="core_error_unauthorized">Your session has ended. Sign in again.</string>
+</resources>
